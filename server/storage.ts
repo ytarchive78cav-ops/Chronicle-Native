@@ -10,13 +10,16 @@ import {
 import { eq, and } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: number): Promise<any>;
+  getUser(id: number): Promise<User | undefined>;
+  updateUser(id: number, updates: UpdateUserRequest): Promise<User>;
   
   getQuestions(): Promise<Question[]>;
   createQuestion(q: CreateQuestionRequest): Promise<Question>;
+  deleteQuestion(id: number): Promise<void>;
   
   getEntries(year?: number): Promise<Entry[]>;
   getEntryByYearMonth(year: number, month: number): Promise<EntryResponse | undefined>;
+  getLatestEntry(): Promise<Entry | undefined>;
   createEntry(entry: CreateEntryRequest): Promise<Entry>;
   updateEntry(id: number, updates: UpdateEntryRequest): Promise<Entry>;
   
@@ -35,6 +38,11 @@ export class DatabaseStorage implements IStorage {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
+
+  async updateUser(id: number, updates: UpdateUserRequest) {
+    const [updated] = await db.update(users).set(updates).where(eq(users.id, id)).returning();
+    return updated;
+  }
   
   async getQuestions() {
     return await db.select().from(questions);
@@ -43,12 +51,15 @@ export class DatabaseStorage implements IStorage {
     const [question] = await db.insert(questions).values(q).returning();
     return question;
   }
+  async deleteQuestion(id: number) {
+    await db.delete(questions).where(eq(questions.id, id));
+  }
 
   async getEntries(year?: number) {
     if (year) {
-      return await db.select().from(entries).where(eq(entries.year, year));
+      return await db.select().from(entries).where(eq(entries.year, year)).orderBy(entries.year, entries.month);
     }
-    return await db.select().from(entries);
+    return await db.select().from(entries).orderBy(entries.year, entries.month);
   }
 
   async getEntryByYearMonth(year: number, month: number) {

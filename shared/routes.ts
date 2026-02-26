@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { 
-  insertEntrySchema, insertTripSchema, insertAnswerSchema, insertYearlyReviewSchema, insertQuestionSchema,
-  entries, trips, answers, yearlyReviews, questions
+  insertEntrySchema, insertTripSchema, insertAnswerSchema, insertYearlyReviewSchema, insertQuestionSchema, insertUserSchema,
+  entries, trips, answers, yearlyReviews, questions, users
 } from './schema';
 
 export const errorSchemas = {
@@ -11,6 +11,25 @@ export const errorSchemas = {
 };
 
 export const api = {
+  users: {
+    get: {
+      method: 'GET' as const,
+      path: '/api/users/:id' as const,
+      responses: {
+        200: z.custom<typeof users.$inferSelect>(),
+        404: errorSchemas.notFound,
+      }
+    },
+    update: {
+      method: 'PATCH' as const,
+      path: '/api/users/:id' as const,
+      input: insertUserSchema.partial(),
+      responses: {
+        200: z.custom<typeof users.$inferSelect>(),
+        404: errorSchemas.notFound,
+      }
+    }
+  },
   questions: {
     list: {
       method: 'GET' as const,
@@ -25,6 +44,13 @@ export const api = {
       input: insertQuestionSchema,
       responses: {
         201: z.custom<typeof questions.$inferSelect>(),
+      }
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/questions/:id' as const,
+      responses: {
+        204: z.void(),
       }
     }
   },

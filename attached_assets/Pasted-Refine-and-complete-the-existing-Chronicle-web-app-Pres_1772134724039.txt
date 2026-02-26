@@ -1,0 +1,106 @@
+Refine and complete the existing Chronicle web app. Preserve the current visual language, typography pairing, spacing system, and calm aesthetic. Do not redesign from scratch. Improve functionality, stability, and polish while keeping the existing look and feel intact.
+
+The app already opens beautifully to the current month entry and feels user-friendly. Maintain this. Now enhance the following areas in a cohesive, production-ready way.
+
+MONTH HEADER IMPROVEMENT
+The February / Year text overlay on the anchor image needs improved readability. Add a subtle liquid glass or frosted blur panel behind the month/year typography only in that region. The glass panel must dynamically adapt based on image brightness, shifting between a light translucent cream or darker translucent charcoal depending on background contrast to ensure clean readability. It should feel elegant and integrated, not like a block slapped on top.
+
+PROFILE PANEL FUNCTIONALITY
+The profile icon in the top right must open a fully functional Profile Panel. This panel includes:
+
+• Birthday field (date picker).
+• Starting year setting (defaults to birth year but can be changed to first entry year).
+• When birthday is set, automatically calculate and display age in each year view and optionally beside month entries.
+• Manage values list (add, edit, delete).
+• Manage question bank (add, pin, frequency control).
+• Theme preference control.
+• Data export option.
+
+The profile panel must feel intentional and complete, not like a settings placeholder.
+
+LIVING LOCATION & SCHOOL / WORK
+Add structured fields to each month entry:
+
+• Living Location (free text).
+• School / Work (free text).
+
+When opening a new month, these fields auto-populate from the previous month with a “Same as last month” shortcut option. This must work reliably.
+
+TRIPS & TRAVEL FIXES
+The Trips & Travels section must support:
+
+• 1–6 photos per trip.
+• Fully functional edit button per trip.
+• Fully functional delete button per trip.
+• No broken photo states.
+• Smooth image preview layout in view mode.
+
+Trip cards must feel visually integrated and maintain the clean Chronicle aesthetic.
+
+HOME DASHBOARD REFINEMENT
+The home dashboard should become a clean control center:
+
+• Current Month Entry card remains primary.
+• Add Random Month generator widget (only from completed months).
+• Add Random Trip generator widget (only from trips that exist).
+• Show all years from current year down to starting year, but automatically hide years with zero completed months.
+• Opening a year shows only completed months.
+
+This dashboard should feel fresh, calm, and intentional, not crowded.
+
+GENERATORS
+Random Month and Random Trip generators must:
+
+• Never select empty entries.
+• Open directly into View Mode.
+• Include smooth transition into nostalgia reading experience.
+
+VIEW MODE VS EDIT MODE
+Maintain clean separation:
+
+• View Mode is immersive and minimal.
+• Edit Mode exposes form controls clearly.
+• All buttons function correctly.
+• No dead navigation states.
+
+VALUES SYSTEM
+Each month requires one defining virtue/value selection.
+
+Ensure:
+
+• Values persist historically.
+• Values can be added from profile.
+• Trend grouping works cleanly in Year Review.
+• No duplicate UI states.
+
+YEAR REVIEW REFINEMENT
+When December is completed:
+
+• Unlock Year Review automatically.
+• Display all completed months visually.
+• Show value frequency trends (simple counts, no fake AI).
+• Allow selecting favorite month.
+• Allow naming the year.
+• Allow intention and lessons learned.
+
+Ensure this works smoothly and without logic errors.
+
+DATA STABILITY
+Ensure:
+
+• No undefined values.
+• No console errors.
+• No broken buttons.
+• No missing route handling.
+• All save logic persists properly.
+• No data loss on refresh.
+
+UI PRINCIPLES
+Maintain current typography.
+Preserve calm serif + sans pairing.
+Keep generous whitespace.
+Use subtle animation only where meaningful.
+Ensure full responsiveness across devices.
+Maintain accessibility contrast standards.
+
+This is not a redesign. It is a stability, completion, and refinement pass. The app should feel like a fully working, deeply personal life archive — stable, smooth, and emotionally immersive.

@@ -44,7 +44,8 @@ export default function YearlyReview() {
   }, {} as Record<string, number>);
   
   const sortedValues = valueCounts ? Object.entries(valueCounts).sort((a, b) => b[1] - a[1]) : [];
-  const topValues = sortedValues.slice(0, 3);
+  
+  const isYearComplete = entries?.length === 12;
 
   const handleSave = async () => {
     await saveReview.mutateAsync({
@@ -59,6 +60,24 @@ export default function YearlyReview() {
   };
 
   if (loadingEntries || loadingReview) return <div className="h-screen flex items-center justify-center"><div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" /></div>;
+
+  if (!isYearComplete && entries && entries.length > 0) {
+    return (
+      <PageTransition className="pb-32 pt-24">
+        <Navbar />
+        <main className="max-w-4xl mx-auto px-6 text-center py-20">
+          <h1 className="text-4xl font-display mb-4">Yearly Review Locked</h1>
+          <p className="text-muted-foreground mb-8 text-lg">
+            Complete all 12 months of {year} to unlock your full year reflection hub.
+            Currently {entries.length}/12 months finished.
+          </p>
+          <Link href="/" className="px-8 py-3 bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-colors inline-block">
+            Return to Timeline
+          </Link>
+        </main>
+      </PageTransition>
+    );
+  }
 
   return (
     <PageTransition className="pb-32 pt-24">
@@ -83,7 +102,7 @@ export default function YearlyReview() {
             <div className="bg-secondary/40 rounded-3xl p-8 md:p-12 text-center museum-shadow">
               <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-8">Themes of your year</h3>
               <div className="flex flex-wrap justify-center gap-4 md:gap-8">
-                {topValues.length > 0 ? topValues.map(([value, count], i) => (
+                {sortedValues.length > 0 ? sortedValues.map(([value, count], i) => (
                   <div key={value} className="text-center">
                     <div className={`text-2xl md:text-4xl font-display ${i === 0 ? 'text-primary' : 'text-foreground'}`}>
                       {value}

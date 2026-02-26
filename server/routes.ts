@@ -39,6 +39,23 @@ export async function registerRoutes(
 
   app.use('/uploads', express.static(uploadsDir));
 
+  app.get(api.users.get.path, async (req, res) => {
+    const user = await storage.getUser(Number(req.params.id));
+    if (!user) return res.status(404).json({ message: "User not found" });
+    res.json(user);
+  });
+
+  app.patch(api.users.update.path, async (req, res) => {
+    try {
+      const input = api.users.update.input.parse(req.body);
+      const user = await storage.updateUser(Number(req.params.id), input);
+      res.json(user);
+    } catch (err) {
+      if (err instanceof z.ZodError) return res.status(400).json({ message: err.errors[0].message });
+      throw err;
+    }
+  });
+
   app.get(api.questions.list.path, async (req, res) => {
     const questions = await storage.getQuestions();
     res.json(questions);
@@ -53,6 +70,11 @@ export async function registerRoutes(
       if (err instanceof z.ZodError) return res.status(400).json({ message: err.errors[0].message });
       throw err;
     }
+  });
+
+  app.delete(api.questions.delete.path, async (req, res) => {
+    await storage.deleteQuestion(Number(req.params.id));
+    res.status(204).end();
   });
 
   app.get(api.entries.list.path, async (req, res) => {
